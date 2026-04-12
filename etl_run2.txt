@@ -1,0 +1,29 @@
+2026-04-12 20:39:22 | PIPELINE_START
+INVOCATION_ID=Stage1-4bf62a90 | SCRIPT=FileToStage-2.ksh | START=2026-04-12 20:39:22 | DESC=File to Landing table process - feed 2
+INVOCATION_ID=Stage1-4bf62a90 | SCRIPT=FileToStage-1.ksh | START=2026-04-12 20:39:22 | DESC=File to Landing table process - feed 1
+INVOCATION_ID=Stage1-4bf62a90 | SCRIPT=FileToStage-2.ksh | END=2026-04-12 20:41:22
+INVOCATION_ID=Stage1-4bf62a90 | SCRIPT=FileToStage-1.ksh | END=2026-04-12 20:41:22
+2026-04-12 20:41:22 | SUCCESS: Stage 1 local scripts completed.
+2026-04-12 20:41:22 | EXECUTING_CMD: gcloud compute instances create stage2-6b2276 --project vcc-assignment-3-489912 --zone asia-south1-a --machine-type e2-micro --image-family debian-12 --image-project debian-cloud --metadata-from-file startup-script=/home/vm1-kali-admin/vcc-final-project1/vcc-etl-finalproject/gcp_stage2_startup.sh --metadata INVOCATION_ID=stage2-c188c15e
+
+--- REMOTE LOG START ---
+INVOCATION_ID=ff87cdc4863040379af78be11644ee3b | SCRIPT=StageToDim-2.ksh | START=Y-04-12 15:12:07 | DESC=Landing table to dimension table process = dim 2 
+INVOCATION_ID=ff87cdc4863040379af78be11644ee3b | SCRIPT=StageToDim-1.ksh | START=Y-04-12 15:12:07 | DESC=Landing table to dimension table process = dim 1 
+INVOCATION_ID=ff87cdc4863040379af78be11644ee3b | SCRIPT=StageToDim-3.ksh | START=Y-04-12 15:12:07 | DESC=Landing table to dimension table process = dim 3 
+INVOCATION_ID=ff87cdc4863040379af78be11644ee3b | SCRIPT=StageToDim-2.ksh | END= 
+INVOCATION_ID=ff87cdc4863040379af78be11644ee3b | SCRIPT=StageToDim-3.ksh | END= 
+INVOCATION_ID=ff87cdc4863040379af78be11644ee3b | SCRIPT=StageToDim-1.ksh | END= 
+
+--- REMOTE LOG END ---
+2026-04-12 20:43:54 | EXECUTING_CMD: gcloud compute instances delete stage2-6b2276 --project vcc-assignment-3-489912 --zone asia-south1-a --quiet
+2026-04-12 20:44:16 | INVOCATION_ID=stage2-c188c15e | INSTANCE=stage2-6b2276 | TERMINATED
+2026-04-12 20:44:16 | EXECUTING_CMD: gcloud compute instances create stage3-d15389 --project vcc-assignment-3-489912 --zone asia-south1-a --machine-type e2-micro --image-family debian-12 --image-project debian-cloud --metadata-from-file startup-script=/home/vm1-kali-admin/vcc-final-project1/vcc-etl-finalproject/gcp_stage3_startup.sh --metadata INVOCATION_ID=stage3-df04c532
+
+--- REMOTE LOG START ---
+INVOCATION_ID=82a52a0bc78e44479f638155186c4010 | SCRIPT=DimToFact-1.ksh | START=Y-04-12 15:15:03 | DESC=Dimension table to fact/publish table process = dim 1 
+
+--- REMOTE LOG END ---
+2026-04-12 20:46:47 | EXECUTING_CMD: gcloud compute instances delete stage3-d15389 --project vcc-assignment-3-489912 --zone asia-south1-a --quiet
+2026-04-12 20:47:09 | INVOCATION_ID=stage3-df04c532 | INSTANCE=stage3-d15389 | TERMINATED
+2026-04-12 20:47:09 | PIPELINE_SUCCESS
+2026-04-12 20:47:09 | PIPELINE_END
