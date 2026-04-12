@@ -21,8 +21,7 @@ gcp_stage2_startup.sh
 gcp_stage3_startup.sh
 
 Step 3: 
-
-7. In kali Linux 
+In kali Linux 
 	open 1 terminal / bash and execute the etl_controller1.py script. 
 	This is the monitoring script that will evaluate the machine performance and issue command to invoke shell scripts 
 
@@ -30,5 +29,4 @@ Step 3:
 
         python3 etl_controller1.py
 
-
-8. Logs will be generated under etl_logs.log file within the same directory where this script is executed. 
+Logs will be generated under etl_logs.log file within the same directory where this script is executed. 
